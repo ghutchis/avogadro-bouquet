@@ -1,0 +1,43 @@
+[project]
+name = "avogadro-bouquet"
+version = "0.1.0"
+description = "Bouquet conformer-search plugin for Avogadro 2"
+authors = [{name = "Geoff Hutchison", email = "geoff.hutchison@gmail.com"}]
+license = "BSD-3-Clause"
+requires-python = ">=3.11"
+dependencies = ["bouquet-mol", "rdkit>=2023.3.2"]
+
+[project.scripts]
+avogadro-bouquet = "avogadro_bouquet:main"
+
+[build-system]
+requires = ["uv_build>=0.10.2,<0.11.0"]
+build-backend = "uv_build"
+
+[tool.avogadro]
+minimum-avogadro-version = "2.0"
+
+[[tool.avogadro.menu-commands]]
+identifier = "conformer-search"
+input-format = "sdf"
+user-options = "customization/bouquet_options.json"
+menu = "Extensions"
+submenu = "Bouquet"
+item = "Conformer Search…"
+menu-priorities = [ 900, 500 ]
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64"]
+
+[tool.pixi.dependencies]
+# xtb backends for the gfn* methods (conda-forge only).
+xtb-python = "*"
+tblite = "*"
+
+[tool.pixi.pypi-dependencies]
+avogadro-bouquet = { path = ".", editable = true }
+# Develop against the local Bouquet checkout, with the ANI extra for torchani.
+bouquet-mol = { path = "../../bouquet", editable = true, extras = ["ani"] }
+
+[tool.pixi.tasks]

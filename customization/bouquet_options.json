@@ -1,0 +1,28 @@
+{
+  "method": {
+    "type": "stringList",
+    "label": "Method",
+    "default": 0,
+    "values": ["gfnff", "gfn2", "gfn0", "mmff", "uff", "ani"],
+    "toolTip": "Energy and optimization method (used for both)"
+  },
+  "steps": {
+    "type": "stringList",
+    "label": "Steps",
+    "default": 0,
+    "values": ["Auto", "25", "50", "100", "200"],
+    "toolTip": "Number of optimization steps. 'Auto' scales with molecular flexibility."
+  },
+  "relax": {
+    "type": "boolean",
+    "label": "Relax",
+    "default": true,
+    "toolTip": "Relax non-dihedral degrees of freedom each step"
+  },
+  "ensemble": {
+    "type": "boolean",
+    "label": "Return ensemble",
+    "default": false,
+    "toolTip": "Return a Boltzmann ensemble of low-energy conformers (each tagged with its relative energy) instead of only the single lowest-energy structure"
+  }
+}
