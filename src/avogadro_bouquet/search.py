@@ -120,7 +120,8 @@ def conformer_search(avo_input: dict) -> dict:
         relax=relax,
     )
     config.charge = charge
-    n_steps = config.compute_auto_steps(len(dihedrals), config.init_steps)
+    init_steps = config.resolve_init_steps(len(dihedrals))
+    n_steps = config.compute_auto_steps(len(dihedrals), init_steps)
 
     seed = datetime.now().microsecond
 
@@ -136,7 +137,7 @@ def conformer_search(avo_input: dict) -> dict:
             n_steps,
             calc,
             relax_calc,
-            config.init_steps,
+            init_steps,
             Path(tmp),
             relax=relax,
             seed=seed,
