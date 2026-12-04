@@ -3,7 +3,7 @@
     "type": "stringList",
     "label": "Method",
     "default": 0,
-    "values": ["gfnff", "gfn2", "gfn0", "mmff", "uff", "ani"],
+    "values": ["gfnff", "gfn2", "gfn0", "mmff", "uff", "aimnet2"],
     "toolTip": "Energy and optimization method (used for both)"
   },
   "steps": {

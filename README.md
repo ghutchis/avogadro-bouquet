@@ -12,7 +12,7 @@ structure when it finishes.
 
 - **Method** — energy and optimization method, used for both the energy
   surface and relaxation: `gfnff` (default), `gfn2`, `gfn0`, `mmff`, `uff`,
-  `ani`.
+  `aimnet2`.
 - **Steps** — number of optimization steps: `Auto` (default; scales with the
   number of rotatable dihedrals) or a fixed `25` / `50` / `100` / `200`.
 - **Relax** — relax the non-dihedral degrees of freedom at each step
@@ -33,6 +33,15 @@ pixi install
 # Smoke test from a saved Avogadro JSON payload:
 pixi run python -m avogadro_bouquet conformer-search < sample.json
 ```
+
+Bouquet is installed from its GitHub `main` branch. To test against a local
+Bouquet checkout instead, put it ahead of the installed copy:
+
+```sh
+PYTHONPATH=../../bouquet pixi run python -m avogadro_bouquet conformer-search < sample.json
+```
+
+Run `pixi update bouquet-mol` to pick up new commits on Bouquet's `main`.
 
 ## Suggestions
 
